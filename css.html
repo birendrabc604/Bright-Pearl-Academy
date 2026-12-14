@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bright Pearl Academy — learning, leadership and community.">
+  <title>Bright Pearl Academy</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Plus Jakarta Sans", "sans-serif"] },
+          colors: {
+            brand: {
+              50: "#f0f7ff",
+              100: "#e0effe",
+              500: "#0284c7",
+              800: "#075985",
+              900: "#0c4a6e",
+              accent: "#f59e0b"
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    .hero-gradient { background: transparent; }
+
+    .card-hover {
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 28px -10px #0f172a33;
+    }
+
+    .detail-card { cursor: pointer; }
+
+    .feature-point {
+      cursor: pointer;
+      transition: color .2s ease, background .2s ease;
+      border-radius: 0.5rem;
+      padding: 0.35rem 0.5rem;
+      margin: -0.35rem -0.5rem;
+    }
+
+    .feature-point:hover {
+      color: #0284c7;
+      background: #f0f7ff;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeInUp 0.45s ease;
+    }
+
+    .page-section.active { display: block; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-animate {
+      opacity: 0;
+      animation: fadeInUp 0.65s ease forwards;
+    }
+
+    .card-animate:nth-child(1) { animation-delay: 0.05s; }
+    .card-animate:nth-child(2) { animation-delay: 0.15s; }
+    .card-animate:nth-child(3) { animation-delay: 0.25s; }
+    .card-animate:nth-child(4) { animation-delay: 0.35s; }
+    .card-animate:nth-child(5) { animation-delay: 0.45s; }
+    .card-animate:nth-child(6) { animation-delay: 0.55s; }
+
+    .nav-link.active { color: #0284c7; }
+    .gallery-item { cursor: pointer; }
+    .hero-slide { transition: opacity 1s ease-in-out; }
+
+    .hero-text-shadow {
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7), 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      font-size: 16px;
+    }
+
+    @media (max-width: 640px) {
+      #enrollment-modal .bg-white { max-height: 85vh; }
+
+      #enrollment-modal select {
+        font-size: 16px;
+        min-height: 48px;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top bar -->
+  <div class="bg-brand-900 text-white text-xs sm:text-sm py-2.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="flex flex-wrap justify-center gap-5">
+        <a href="tel:+9779856031771" class="hover:underline">
+          <i class="fa-solid fa-phone text-amber-400 mr-2"></i>+977 9856031771
+        </a>
+
+        <a
+          href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=academybrightpearl071@gmail.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:underline"
+        >
+          <i class="fa-solid fa-envelope text-amber-400 mr-2"></i>
+          academybrightpearl071@gmail.com
+        </a>
+      </div>
+
+      <span class="bg-amber-500 text-slate-950 px-3 py-1 rounded-full font-bold text-xs uppercase tracking-wider">
+        Admissions Open 2026–27
+      </span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white/95 backdrop-blur sticky top-0 z-40 border-b border-slate-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+      <a href="#" class="flex items-center gap-3 nav-link" data-section="home" aria-label="Bright Pearl Academy home">
+        <span class="bg-brand-800 text-white w-12 h-12 rounded-xl flex items-center justify-center">
+          <i class="fa-solid fa-school text-xl text-amber-400"></i>
+        </span>
+        <span>
+          <b class="text-xl text-brand-900 block leading-none">BRIGHT</b>
+          <small class="font-bold text-amber-600 tracking-widest">PEARL ACADEMY</small>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 font-semibold text-sm text-slate-600">
+        <a class="nav-link hover:text-brand-500 active" href="#" data-section="home">Home</a>
+        <a class="nav-link hover:text-brand-500" href="#" data-section="about">About Us</a>
+        <a class="nav-link hover:text-brand-500" href="#" data-section="academics">Academics</a>
+        <a class="nav-link hover:text-brand-500" href="#" data-section="features">Facilities</a>
+        <a class="nav-link hover:text-brand-500" href="#" data-section="gallery">Gallery</a>
+        <a class="nav-link hover:text-brand-500" href="#" data-section="notice">Notice</a>
+        <a class="nav-link hover:text-brand-500" href="#" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="hidden lg:block">
+        <button data-open-enrollment class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-lg transition">
+          Apply Today
+        </button>
+      </div>
+
+      <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-slate-100" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+      </button>
+    </div>
+
+    <nav id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 p-4 space-y-1">
+      <a class="nav-link block p-3 rounded-lg hover:bg-slate-50" href="#" data-section="home">Home</a>
+      <a class="nav-link block p-3 rounded-lg hover:bg-slate-50" href="#" data-section="about">About Us</a>
+      <a class="nav-link block p-3 rounded-lg hover:bg-slate-50" href="#" data-section="academics">Academics</a>
+      <a class="nav-link block p-3 rounded-lg hover:bg-slate-50" href="#" data-section="features">Facilities</a>
+      <a class="nav-link block p-3 rounded-lg hover:bg-slate-50" href="#" data-section="gallery">Gallery</a>
+      <a class="nav-link block p-3 rounded-lg hover:bg-slate-50" href="#" data-section="notice">Notice</a>
+      <a class="nav-link block p-3 rounded-lg hover:bg-slate-50" href="#" data-section="contact">Contact</a>
+      <button data-open-enrollment class="w-full mt-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-3 rounded-lg">
+        Apply Today
+      </button>
+    </nav>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- HOME -->
+    <section id="home" class="page-section active">
+      <div class="relative bg-slate-900 text-white min-h-[570px] flex items-center justify-center overflow-hidden">
+        <div id="hero-slider" class="absolute inset-0">
+          <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-100" style="background-image:url('img/a.jpg')"></div>
+          <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-0" style="background-image:url('img/b.jpg')"></div>
+          <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-0" style="background-image:url('img/c.jpg')"></div>
+          <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-0" style="background-image:url('img/d.jpg')"></div>
+        </div>
+
+        <div class="absolute inset-0 bg-black/25"></div>
+
+        <div class="relative max-w-5xl mx-auto px-4 py-24 text-center z-10">
+          <span class="inline-block bg-black/40 text-amber-300 border border-white/30 font-semibold text-sm px-4 py-2 rounded-full mb-6 backdrop-blur-sm">
+            ✨ Nurturing Tomorrow’s Global Leaders
+          </span>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight hero-text-shadow">
+            Inspiring Young Minds To Learn, Lead &amp;
+            <span class="text-amber-400">Succeed</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-white max-w-2xl mx-auto mb-9 hero-text-shadow">
+            Providing a holistic educational experience that fosters academic rigor, creative expression, and strong ethical character.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button data-open-enrollment class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-8 py-4 rounded-xl shadow-lg transition">
+              Enroll Your Child Today <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+
+            <button type="button" class="nav-link bg-black/40 hover:bg-black/55 border border-white/40 font-bold px-8 py-4 rounded-xl transition backdrop-blur-sm" data-section="about">
+              Discover Our School
+            </button>
+          </div>
+        </div>
+
+        <div class="absolute bottom-28 left-0 right-0 flex justify-center gap-3 z-10">
+          <button class="hero-dot w-3 h-3 rounded-full bg-white shadow" data-slide="0"></button>
+          <button class="hero-dot w-3 h-3 rounded-full bg-white/50" data-slide="1"></button>
+          <button class="hero-dot w-3 h-3 rounded-full bg-white/50" data-slide="2"></button>
+          <button class="hero-dot w-3 h-3 rounded-full bg-white/50" data-slide="3"></button>
+        </div>
+
+        <button id="hero-prev" class="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button id="hero-next" class="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="bg-brand-900 text-white py-10 max-w-6xl mx-auto rounded-2xl shadow-xl px-5 sm:px-10 relative z-10 -mt-7 w-[calc(100%-2rem)] mb-16">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+          <div><b class="text-3xl text-amber-400">100%</b><p class="text-xs text-slate-300 uppercase mt-1">SEE Pass Ratio</p></div>
+          <div><b class="text-3xl text-amber-400">15:1</b><p class="text-xs text-slate-300 uppercase mt-1">Student-Faculty Ratio</p></div>
+          <div><b class="text-3xl text-amber-400">50+</b><p class="text-xs text-slate-300 uppercase mt-1">Extra-curricular Activities</p></div>
+          <div><b class="text-3xl text-amber-400">10+</b><p class="text-xs text-slate-300 uppercase mt-1">Years of Excellence</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section id="about" class="page-section py-16 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <img src="img/brp.jpg" alt="Bright Pearl Academy School"
+                 class="w-full max-h-[420px] object-cover rounded-2xl shadow-xl"
+                 onerror="this.src='https://placehold.co/700x450/0c4a6e/ffffff?text=School+Building'">
+          </div>
+
+          <div>
+            <span class="text-xs font-bold text-brand-500 tracking-widest uppercase">Our Vision</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-5">
+              Vision of Bright Pearl Academy
+            </h2>
+
+            <p class="text-slate-600 leading-relaxed mb-4">
+              To become a leading educational institution that nurtures every child into a confident, responsible, and capable citizen who can face the challenges of the modern world with knowledge, character, and compassion.
+            </p>
+
+            <p class="text-slate-600 leading-relaxed mb-4">
+              We envision a school where academic excellence goes hand in hand with moral values, creativity, and physical well-being — preparing students not only for examinations but for life.
+            </p>
+
+            <ul class="space-y-2 text-sm font-semibold text-slate-700">
+              <li><i class="fa-solid fa-circle-check text-brand-500 mr-2"></i>Quality education for every learner</li>
+              <li><i class="fa-solid fa-circle-check text-brand-500 mr-2"></i>Strong character and ethical values</li>
+              <li><i class="fa-solid fa-circle-check text-brand-500 mr-2"></i>Holistic growth — mind, body and heart</li>
+              <li><i class="fa-solid fa-circle-check text-brand-500 mr-2"></i>A safe and inspiring learning environment</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <img src="img/bpa.jpg" alt="Principal – Harish Chandra Adhikari"
+                 class="w-full max-h-[420px] object-cover rounded-2xl shadow-xl"
+                 onerror="this.src='https://placehold.co/700x450/0c4a6e/ffffff?text=Principal'">
+          </div>
+
+          <div>
+            <span class="text-xs font-bold text-brand-500 tracking-widest uppercase">From the Principal</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-5">
+              Message from the Principal
+            </h2>
+
+            <p class="text-slate-600 leading-relaxed mb-4">Dear Parents and Students,</p>
+
+            <p class="text-slate-600 leading-relaxed mb-4">
+              It is my great pleasure to welcome you to Bright Pearl Academy. Our school is committed to providing more than traditional education. We create an inclusive environment where every child is encouraged to ask questions, embrace challenges, and discover their true talents.
+            </p>
+
+            <p class="text-slate-600 leading-relaxed mb-4">
+              Our dedicated teachers work hard to empower each learner with resilience, empathy, and intellectual curiosity so that they can succeed in an ever-changing world.
+            </p>
+
+            <p class="text-slate-600 leading-relaxed mb-6">
+              Together with parents and the community, we strive to build confident, responsible, and successful young people. I invite you to join our Bright Pearl family.
+            </p>
+
+            <ul class="grid sm:grid-cols-2 gap-3 text-sm font-semibold mb-6">
+              <li class="feature-point detail-card" data-detail="steam"><i class="fa-solid fa-circle-check text-brand-500 mr-2"></i>STEAM-Focused Curriculum</li>
+              <li class="feature-point detail-card" data-detail="exchange"><i class="fa-solid fa-circle-check text-brand-500 mr-2"></i>National Exchange Programs</li>
+              <li class="feature-point detail-card" data-detail="support"><i class="fa-solid fa-circle-check text-brand-500 mr-2"></i>Personalized Student Support</li>
+              <li class="feature-point detail-card" data-detail="sportsacademy"><i class="fa-solid fa-circle-check text-brand-500 mr-2"></i>Comprehensive Sports Academy</li>
+            </ul>
+
+            <p class="text-xs text-slate-400 mb-4">Click any point above to learn more</p>
+
+            <div>
+              <b class="text-slate-900 text-lg">Harish Chandra Adhikari</b>
+              <p class="text-sm text-slate-500">Head of School / Principal</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMICS -->
+    <section id="academics" class="page-section py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold text-brand-500 tracking-widest uppercase">Academic Level</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Tailored Learning For Every Stage</h2>
+          <p class="text-slate-600 mt-4">
+            From Pre-Primary to Secondary, we help every student grow. Click any level to see its features.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="bg-slate-50 border rounded-2xl p-6 card-hover detail-card card-animate" data-detail="preprimary">
+            <i class="fa-solid fa-child text-amber-600 text-2xl"></i>
+            <h3 class="text-lg font-bold my-3">Pre-Primary Education</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Playgroup, Nursery, LKG &amp; UKG — play-based learning.</p>
+            <p class="text-brand-500 text-xs font-semibold mt-3">Click for features →</p>
+          </article>
+
+          <article class="bg-slate-50 border rounded-2xl p-6 card-hover detail-card card-animate" data-detail="primary">
+            <i class="fa-solid fa-pencil text-amber-600 text-2xl"></i>
+            <h3 class="text-lg font-bold my-3">Primary Education</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Class 1 to Class 5 — literacy, numeracy &amp; creativity.</p>
+            <p class="text-brand-500 text-xs font-semibold mt-3">Click for features →</p>
+          </article>
+
+          <article class="bg-slate-50 border rounded-2xl p-6 card-hover detail-card card-animate" data-detail="lowersecondary">
+            <i class="fa-solid fa-book-open text-brand-500 text-2xl"></i>
+            <h3 class="text-lg font-bold my-3">Lower Secondary</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Class 6 to Class 8 — critical thinking &amp; STEM.</p>
+            <p class="text-brand-500 text-xs font-semibold mt-3">Click for features →</p>
+          </article>
+
+          <article class="bg-slate-50 border rounded-2xl p-6 card-hover detail-card card-animate" data-detail="secondary">
+            <i class="fa-solid fa-graduation-cap text-emerald-600 text-2xl"></i>
+            <h3 class="text-lg font-bold my-3">Secondary School</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Class 9 &amp; Class 10 — SEE preparation &amp; leadership.</p>
+            <p class="text-brand-500 text-xs font-semibold mt-3">Click for features →</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACILITIES -->
+    <section id="features" class="page-section py-20 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold text-brand-500 tracking-widest uppercase">School &amp; Facilities</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">A Place to Learn and Grow</h2>
+          <p class="text-slate-600 mt-4">Click any facility to explore its features in detail.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="bg-white p-6 rounded-2xl shadow-sm border text-center card-hover detail-card card-animate" data-detail="quality">
+            <i class="fa-solid fa-chalkboard-user text-2xl text-brand-500"></i>
+            <h3 class="font-bold mt-4">Quality Education</h3>
+            <p class="text-slate-500 text-sm mt-2">Experienced teachers committed to nurturing individual strengths.</p>
+            <p class="text-brand-500 text-xs font-semibold mt-3">Click for features →</p>
+          </article>
+
+          <article class="bg-white p-6 rounded-2xl shadow-sm border text-center card-hover detail-card card-animate" data-detail="stem">
+            <i class="fa-solid fa-flask text-2xl text-amber-500"></i>
+            <h3 class="font-bold mt-4">Modern STEM Labs</h3>
+            <p class="text-slate-500 text-sm mt-2">Science and computer learning for curious minds.</p>
+            <p class="text-brand-500 text-xs font-semibold mt-3">Click for features →</p>
+          </article>
+
+          <article class="bg-white p-6 rounded-2xl shadow-sm border text-center card-hover detail-card card-animate" data-detail="sports">
+            <i class="fa-solid fa-futbol text-2xl text-emerald-500"></i>
+            <h3 class="font-bold mt-4">Sports &amp; Activities</h3>
+            <p class="text-slate-500 text-sm mt-2">Opportunities to build confidence, fitness, and teamwork.</p>
+            <p class="text-brand-500 text-xs font-semibold mt-3">Click for features →</p>
+          </article>
+
+          <article class="bg-white p-6 rounded-2xl shadow-sm border text-center card-hover detail-card card-animate" data-detail="library">
+            <i class="fa-solid fa-book-bookmark text-2xl text-purple-500"></i>
+            <h3 class="font-bold mt-4">Library</h3>
+            <p class="text-slate-500 text-sm mt-2">A welcoming space for reading, research, and discovery.</p>
+            <p class="text-brand-500 text-xs font-semibold mt-3">Click for features →</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="page-section py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold text-brand-500 tracking-widest uppercase">Bright Pearl Academy</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">School Gallery</h2>
+          <p class="text-slate-600 mt-4">A glimpse of our School. Click any photo to view larger.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <figure class="overflow-hidden rounded-2xl bg-slate-50 shadow-sm card-hover card-animate gallery-item">
+            <img src="img/brp.jpg" alt="School Building" class="w-full h-56 object-cover" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x400/0c4a6e/fff?text=School+Building'">
+            <figcaption class="p-4 text-sm font-medium text-slate-700">School Building</figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl bg-slate-50 shadow-sm card-hover card-animate gallery-item">
+            <img src="img/bcr.jpg" alt="All Staff" class="w-full h-56 object-cover" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x400/075985/fff?text=All+Staff'">
+            <figcaption class="p-4 text-sm font-medium text-slate-700">All Staff</figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl bg-slate-50 shadow-sm card-hover card-animate gallery-item">
+            <img src="img/cjp.jpg" alt="Festival Special" class="w-full h-56 object-cover" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x400/0284c7/fff?text=Festival+Special'">
+            <figcaption class="p-4 text-sm font-medium text-slate-700">Festival Special</figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl bg-slate-50 shadow-sm card-hover card-animate gallery-item">
+            <img src="img/jpy.jpg" alt="Teej Special Program" class="w-full h-56 object-cover" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x400/f59e0b/fff?text=Teej+Special'">
+            <figcaption class="p-4 text-sm font-medium text-slate-700">Teej Special Program</figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl bg-slate-50 shadow-sm card-hover card-animate gallery-item">
+            <img src="img/mcb.jpg" alt="Prize Distribution" class="w-full h-56 object-cover" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x400/10b981/fff?text=Prize+Distribution'">
+            <figcaption class="p-4 text-sm font-medium text-slate-700">Prize Distribution</figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl bg-slate-50 shadow-sm card-hover card-animate gallery-item">
+            <img src="img/npr.jpg" alt="Friday Program Special" class="w-full h-56 object-cover" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x400/8b5cf6/fff?text=Friday+Program'">
+            <figcaption class="p-4 text-sm font-medium text-slate-700">Friday Program Special</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTICE -->
+    <section id="notice" class="page-section py-20 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold text-brand-500 tracking-widest uppercase">Updates</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">School Notices</h2>
+          <p class="text-slate-600 mt-4">Important announcements from Bright Pearl Academy.</p>
+        </div>
+
+        <div class="bg-brand-50 border border-brand-100 rounded-2xl p-6 sm:p-8 text-center">
+          <i class="fa-solid fa-bullhorn text-3xl text-brand-500 mb-4"></i>
+          <p class="font-semibold text-slate-800">No new notices at this time.</p>
+          <p class="text-sm text-slate-600 mt-2">Please check back for school announcements and updates.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page-section py-20 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold text-brand-500 tracking-widest uppercase">Get In Touch</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Contact Bright Pearl Academy</h2>
+          <p class="text-slate-600 mt-4">We would love to hear from you. Reach out for admissions, visits, or any questions.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10">
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <span class="bg-brand-100 text-brand-800 w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-900">Address</h3>
+                <p class="text-slate-600 text-sm mt-1">Bright Pearl Academy<br>Salyan, Nepal</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="bg-brand-100 text-brand-800 w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-phone"></i>
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-900">Phone</h3>
+                <p class="text-slate-600 text-sm mt-1">
+                  <a href="tel:+9779856031771" class="hover:text-brand-500">+977 9856031771</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="bg-brand-100 text-brand-800 w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-envelope"></i>
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-900">Email</h3>
+                <p class="text-slate-600 text-sm mt-1">
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=academybrightpearl071@gmail.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-brand-500"
+                  >academybrightpearl071@gmail.com</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="bg-brand-100 text-brand-800 w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-clock"></i>
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-900">Office Hours</h3>
+                <p class="text-slate-600 text-sm mt-1">Sunday – Friday: 10:00 AM – 5:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="bg-white rounded-2xl shadow-sm border p-6 sm:p-8 space-y-5"
+                onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.');">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Full Name</label>
+              <input type="text" required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Your name">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Parents Name</label>
+              <input type="text" required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Your parents name">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Email</label>
+              <input type="email" required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="you@example.com">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Phone</label>
+              <input type="tel" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="+977 ...">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Message</label>
+              <textarea rows="4" required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="How can we help you?"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-3 rounded-xl transition">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-900 text-slate-300 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="bg-white/10 w-10 h-10 rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-school text-amber-400"></i>
+            </span>
+            <span>
+              <b class="text-white block leading-none">BRIGHT</b>
+              <small class="text-amber-400 tracking-widest font-bold">PEARL ACADEMY</small>
+            </span>
+          </div>
+          <p class="text-sm leading-relaxed">
+            Nurturing young minds through quality education, character development, and holistic growth.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="nav-link hover:text-amber-400" data-section="home">Home</a></li>
+            <li><a href="#" class="nav-link hover:text-amber-400" data-section="about">About Us</a></li>
+            <li><a href="#" class="nav-link hover:text-amber-400" data-section="academics">Academics</a></li>
+            <li><a href="#" class="nav-link hover:text-amber-400" data-section="gallery">Gallery</a></li>
+            <li><a href="#" class="nav-link hover:text-amber-400" data-section="notice">Notice</a></li>
+            <li><a href="#" class="nav-link hover:text-amber-400" data-section="contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-4">Level</h4>
+          <ul class="space-y-2 text-sm">
+            <li>Pre-Primary (Playgroup–UKG)</li>
+            <li>Primary (Class 1–5)</li>
+            <li>Lower Secondary (Class 6–8)</li>
+            <li>Secondary (Class 9–10)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-4">Contact</h4>
+
+          <p class="text-sm mb-3">
+            <a href="tel:+9779856031771" class="hover:underline">+977 9856031771</a>
+          </p>
+
+          <p class="text-sm mb-4">
+            <a
+              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=academybrightpearl071@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:underline"
+            >academybrightpearl071@gmail.com</a>
+          </p>
+
+          <div class="flex gap-3">
+            <a href="https://www.facebook.com/share/19TA9BJW5L/" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-amber-500 hover:text-slate-900 transition" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+            <a href="https://wa.me/9779857826153" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-amber-500 hover:text-slate-900 transition" aria-label="Whatsapp">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <a href="https://www.tiktok.com/@bright.pearl.saly?_r=1&amp;_t=ZS-9AjTJf0voOM" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-amber-500 hover:text-slate-900 transition" aria-label="TikTok">
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-6 text-center text-sm">
+        <p>&copy; 2026 Bright Pearl Academy. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <button id="close-detail" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Close">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <div id="detail-icon" class="text-3xl mb-3"></div>
+      <h3 id="detail-title" class="text-2xl font-extrabold text-slate-900 mb-2"></h3>
+      <p id="detail-subtitle" class="text-slate-500 text-sm mb-5"></p>
+      <ul id="detail-list" class="space-y-3 text-sm text-slate-700"></ul>
+    </div>
+  </div>
+
+  <!-- Enrollment Modal -->
+  <div id="enrollment-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <button id="close-modal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Close">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+
+      <h3 class="text-2xl font-extrabold text-slate-900 mb-1">Apply for Admission</h3>
+      <p class="text-slate-500 text-sm mb-6">Admissions Open for Academic Year 2026–27</p>
+
+      <form class="space-y-4"
+            onsubmit="event.preventDefault(); alert('Application received! We will contact you shortly.'); document.getElementById('enrollment-modal').classList.add('hidden'); document.getElementById('enrollment-modal').classList.remove('flex');">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Student Name</label>
+          <input type="text" required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Full name">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Parents Name</label>
+          <input type="text" required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Full name">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Parent / Guardian Contact</label>
+          <input type="tel" required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="+977 ...">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Class Applying For</label>
+          <select required class="w-full min-h-[48px] text-base rounded-lg border border-slate-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 appearance-none bg-white pr-10"
+                  style="background-image:url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C/polyline%3E%3C/svg%3E'); background-repeat:no-repeat; background-position:right 0.75rem center; background-size:1.25rem;">
+            <option value="">Select Class</option>
+            <optgroup label="—— Pre-Primary ——">
+              <option value="Playgroup">Playgroup</option>
+              <option value="Nursery">Nursery</option>
+              <option value="LKG">LKG</option>
+              <option value="UKG">UKG</option>
+            </optgroup>
+            <optgroup label="—— Primary (1–5) ——">
+              <option value="Class 1">Class 1</option>
+              <option value="Class 2">Class 2</option>
+              <option value="Class 3">Class 3</option>
+              <option value="Class 4">Class 4</option>
+              <option value="Class 5">Class 5</option>
+            </optgroup>
+            <optgroup label="—— Lower Secondary (6–8) ——">
+              <option value="Class 6">Class 6</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+            </optgroup>
+            <optgroup label="—— Secondary (9–10) ——">
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10">Class 10</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-xl transition">
+          Submit Application
+        </button> 
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/90 p-4">
+    <button id="lightbox-close" class="absolute top-4 right-4 text-white text-3xl hover:text-amber-400" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="max-h-[90vh] max-w-full rounded-lg shadow-2xl object-contain">
+  </div>
+
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+
+      const target = document.getElementById(sectionId);
+
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('data-section') === sectionId);
+      });
+    }
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        const section = link.getAttribute('data-section');
+        if (section) showSection(section);
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menuIcon = document.getElementById('menu-icon');
+
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuIcon.classList.add('fa-bars');
+          menuIcon.classList.remove('fa-xmark');
+        }
+      });
+    });
+
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    let currentSlide = 0;
+    let slideTimer;
+
+    function goToSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.style.opacity = i === index ? '1' : '0';
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('bg-white', i === index);
+        dot.classList.toggle('shadow', i === index);
+        dot.classList.toggle('bg-white/50', i !== index);
+      });
+
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      goToSlide((currentSlide + 1) % slides.length);
+    }
+
+    function prevSlide() {
+      goToSlide((currentSlide - 1 + slides.length) % slides.length);
+    }
+
+    function startAuto() {
+      slideTimer = setInterval(nextSlide, 4000);
+    }
+
+    function resetAuto() {
+      clearInterval(slideTimer);
+      startAuto();
+    }
+
+    startAuto();
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        goToSlide(Number(dot.getAttribute('data-slide')));
+        resetAuto();
+      });
+    });
+
+    document.getElementById('hero-next').addEventListener('click', () => {
+      nextSlide();
+      resetAuto();
+    });
+
+    document.getElementById('hero-prev').addEventListener('click', () => {
+      prevSlide();
+      resetAuto();
+    });
+
+    const details = {
+      steam: {
+        icon: '<i class="fa-solid fa-flask text-brand-500"></i>',
+        title: 'STEAM-Focused Curriculum',
+        subtitle: 'Science • Technology • Engineering • Arts • Mathematics',
+        items: [
+          'Integrated learning that combines science, technology, engineering, arts and mathematics',
+          'Hands-on projects and experiments',
+          'Encourages creativity and problem-solving',
+          'Computer and digital literacy',
+          'Art and design linked with science',
+          'Prepares students for modern careers',
+          'Regular STEAM exhibitions'
+        ]
+      },
+
+      exchange: {
+        icon: '<i class="fa-solid fa-people-arrows text-brand-500"></i>',
+        title: 'National Exchange Programs',
+        subtitle: 'Learning beyond the classroom',
+        items: [
+          'Interact with students from other schools',
+          'Cultural exchange activities',
+          'Exposure to different learning environments',
+          'Team projects and competitions',
+          'Builds independence and social awareness',
+          'Strengthens national identity',
+          'Inter-school workshops'
+        ]
+      },
+
+      support: {
+        icon: '<i class="fa-solid fa-hand-holding-heart text-brand-500"></i>',
+        title: 'Personalized Student Support',
+        subtitle: 'Every child is unique',
+        items: [
+          'Small class sizes (approx. 15:1)',
+          'Regular progress monitoring',
+          'Extra support classes',
+          'Counselling and guidance',
+          'Close parent-teacher communication',
+          'Recognizes individual strengths',
+          'Safe and caring environment'
+        ]
+      },
+
+      sportsacademy: {
+        icon: '<i class="fa-solid fa-medal text-emerald-500"></i>',
+        title: 'Comprehensive Sports Academy',
+        subtitle: 'Fitness, teamwork & character',
+        items: [
+          'Football, volleyball, badminton, athletics',
+          'Regular PE periods',
+          'Annual sports meet',
+          'Teamwork and discipline',
+          'Healthy lifestyle focus',
+          'Trained coaches',
+          'Inter-school tournaments'
+        ]
+      },
+
+      preprimary: {
+        icon: '<i class="fa-solid fa-child text-amber-600"></i>',
+        title: 'Pre-Primary Education',
+        subtitle: 'Playgroup • Nursery • LKG • UKG',
+        items: [
+          'Play-based learning',
+          'Language development through songs and stories',
+          'Motor skills activities',
+          'Emotional regulation',
+          'Early counting and shapes',
+          'Safe nurturing classrooms',
+          'Learning through fun'
+        ]
+      },
+
+      primary: {
+        icon: '<i class="fa-solid fa-pencil text-amber-600"></i>',
+        title: 'Primary Education',
+        subtitle: 'Class 1 • 2 • 3 • 4 • 5',
+        items: [
+          'Strong literacy foundation',
+          'Practical numeracy',
+          'Social skills and teamwork',
+          'Art, music and drama',
+          'Introduction to science',
+          'Parent-teacher interaction',
+          'Encouraging environment'
+        ]
+      },
+
+      lowersecondary: {
+        icon: '<i class="fa-solid fa-book-open text-brand-500"></i>',
+        title: 'Lower Secondary',
+        subtitle: 'Class 6 • 7 • 8',
+        items: [
+          'Critical thinking',
+          'Problem-solving skills',
+          'Introduction to STEM',
+          'Project-based learning',
+          'Nepali & English development',
+          'Basic computer skills',
+          'Character education'
+        ]
+      },
+
+      secondary: {
+        icon: '<i class="fa-solid fa-graduation-cap text-emerald-600"></i>',
+        title: 'Secondary School',
+        subtitle: 'Class 9 • 10 (SEE)',
+        items: [
+          'SEE preparation',
+          'Career guidance',
+          'Leadership development',
+          'Advanced science and maths',
+          'Exam strategies',
+          'Extra support classes',
+          'Ethical character'
+        ]
+      },
+
+      quality: {
+        icon: '<i class="fa-solid fa-chalkboard-user text-brand-500"></i>',
+        title: 'Quality Education',
+        subtitle: 'Our teaching approach',
+        items: [
+          'Experienced teachers',
+          'Student-centred teaching',
+          'Regular assessments',
+          'Small class sizes',
+          'Staff development',
+          'Academic and character focus',
+          'Parent-school partnership'
+        ]
+      },
+
+      stem: {
+        icon: '<i class="fa-solid fa-flask text-amber-500"></i>',
+        title: 'Modern STEM Labs',
+        subtitle: 'Science & Computer facilities',
+        items: [
+          'Science laboratory',
+          'Computer lab with internet',
+          'Hands-on experiments',
+          'Basic coding skills',
+          'Safe lab practices',
+          'Science exhibitions',
+          'Encourages innovation'
+        ]
+      },
+
+      sports: {
+        icon: '<i class="fa-solid fa-futbol text-emerald-500"></i>',
+        title: 'Sports & Activities',
+        subtitle: 'Physical & extra-curricular growth',
+        items: [
+          'Football, volleyball, badminton',
+          'Annual sports meet',
+          'Cultural programs',
+          'Friday talent shows',
+          'Festival celebrations',
+          'Teamwork through games',
+          'Physical fitness focus'
+        ]
+      },
+
+      library: {
+        icon: '<i class="fa-solid fa-book-bookmark text-purple-500"></i>',
+        title: 'Library',
+        subtitle: 'Reading & research space',
+        items: [
+          'Quiet reading environment',
+          'Story books and textbooks',
+          'Age-appropriate books',
+          'Daily reading habits',
+          'Research support',
+          'Library periods',
+          'Lifelong learning'
+        ]
+      }
+    };
+
+    const detailModal = document.getElementById('detail-modal');
+    const detailTitle = document.getElementById('detail-title');
+    const detailSubtitle = document.getElementById('detail-subtitle');
+    const detailList = document.getElementById('detail-list');
+    const detailIcon = document.getElementById('detail-icon');
+
+    document.querySelectorAll('.detail-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const data = details[card.getAttribute('data-detail')];
+        if (!data) return;
+
+        detailIcon.innerHTML = data.icon;
+        detailTitle.textContent = data.title;
+        detailSubtitle.textContent = data.subtitle;
+
+        detailList.innerHTML = data.items.map(item =>
+          `<li class="flex gap-2"><i class="fa-solid fa-circle-check text-brand-500 mt-0.5 shrink-0"></i><span>${item}</span></li>`
+        ).join('');
+
+        detailModal.classList.remove('hidden');
+        detailModal.classList.add('flex');
+      });
+    });
+
+    document.getElementById('close-detail').addEventListener('click', () => {
+      detailModal.classList.add('hidden');
+      detailModal.classList.remove('flex');
+    });
+
+    detailModal.addEventListener('click', e => {
+      if (e.target === detailModal) {
+        detailModal.classList.add('hidden');
+        detailModal.classList.remove('flex');
+      }
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+      menuIcon.classList.toggle('fa-bars');
+      menuIcon.classList.toggle('fa-xmark');
+    });
+
+    const modal = document.getElementById('enrollment-modal');
+
+    document.querySelectorAll('[data-open-enrollment]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+
+    document.getElementById('close-modal').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    modal.addEventListener('click', e => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    document.querySelectorAll('.gallery-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      });
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', () => {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    });
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+    });
+  </script>
+</body>
+</html>
